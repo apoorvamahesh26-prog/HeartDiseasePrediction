@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Home
+
+{% endblock %}
+
+{% block content %}
+
+<section class="hero text-white">
+
+    <div class="max-w-7xl mx-auto px-8 py-24">
+
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+
+            <div>
+
+                <h1 class="text-6xl font-bold leading-tight">
+
+                    Predict Heart Disease
+
+                    <span class="text-cyan-300">
+
+                        Using AI
+
+                    </span>
+
+                </h1>
+
+                <p class="mt-6 text-lg text-gray-300">
+
+                    Our Machine Learning model analyzes health parameters and predicts the possibility of heart disease
+                    with high accuracy.
+
+                </p>
+
+                <div class="mt-10">
+
+                    <a href="/predict" class="gradient px-8 py-4 rounded-xl text-white font-semibold shadow-xl btn">
+
+                        Start Prediction
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900"
+                    class="rounded-3xl shadow-2xl">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="max-w-7xl mx-auto py-20 px-8">
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="glass rounded-3xl p-8 card-hover">
+
+            <i class="fa-solid fa-brain text-5xl text-blue-600"></i>
+
+            <h2 class="text-2xl font-bold mt-5">
+
+                Machine Learning
+
+            </h2>
+
+            <p class="mt-4 text-gray-600">
+
+                Random Forest model trained using the Heart Disease dataset.
+
+            </p>
+
+        </div>
+
+        <div class="glass rounded-3xl p-8 card-hover">
+
+            <i class="fa-solid fa-chart-line text-5xl text-green-600"></i>
+
+            <h2 class="text-2xl font-bold mt-5">
+
+                High Accuracy
+
+            </h2>
+
+            <p class="mt-4 text-gray-600">
+
+                Fast and reliable predictions using multiple health parameters.
+
+            </p>
+
+        </div>
+
+        <div class="glass rounded-3xl p-8 card-hover">
+
+            <i class="fa-solid fa-heart-circle-check text-5xl text-red-500"></i>
+
+            <h2 class="text-2xl font-bold mt-5">
+
+                Health Monitoring
+
+            </h2>
+
+            <p class="mt-4 text-gray-600">
+
+                Supports preventive healthcare through AI-powered insights.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

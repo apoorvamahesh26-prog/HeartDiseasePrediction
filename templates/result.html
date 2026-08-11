@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto py-16">
+
+    <div class="glass rounded-3xl shadow-xl p-10 text-center">
+
+        <h1 class="text-4xl font-bold mb-8">
+            Prediction Result
+        </h1>
+
+        {% if "High" in prediction %}
+        <div class="text-7xl">❤️‍🩹</div>
+        <h2 class="text-red-600 text-3xl font-bold mt-5">
+            {{ prediction }}
+        </h2>
+        {% else %}
+        <div class="text-7xl">❤️</div>
+        <h2 class="text-green-600 text-3xl font-bold mt-5">
+            {{ prediction }}
+        </h2>
+        {% endif %}
+
+        <div class="mt-10">
+
+            <h3 class="text-xl font-semibold">
+                Confidence
+            </h3>
+
+            <div class="w-full bg-gray-200 rounded-full h-6 mt-4">
+                <div id="confidenceBar" class="bg-blue-600 h-6 rounded-full">
+                </div>
+            </div>
+            
+            <p class="mt-4 text-2xl font-bold">
+                {{ confidence }}%
+            </p>
+            
+            <script>
+                document.getElementById("confidenceBar").style.width = "{{ confidence }}%";
+            </script>
+
+                </div>
+
+            </div>
+
+            <p class="mt-4 text-2xl font-bold">
+
+                {{ confidence }}%
+
+            </p>
+
+        </div>
+
+        <div class="mt-10">
+
+            {% if "High" in prediction %}
+
+            <div class="bg-red-100 rounded-xl p-6">
+
+                <h3 class="font-bold text-xl text-red-700">
+
+                    Recommendations
+
+                </h3>
+
+                <ul class="list-disc list-inside mt-4 text-left">
+
+                    <li>Consult a Cardiologist</li>
+                    <li>Exercise regularly</li>
+                    <li>Reduce cholesterol intake</li>
+                    <li>Avoid smoking</li>
+                    <li>Monitor blood pressure</li>
+
+                </ul>
+
+            </div>
+
+            {% else %}
+
+            <div class="bg-green-100 rounded-xl p-6">
+
+                <h3 class="font-bold text-xl text-green-700">
+
+                    Healthy Lifestyle
+
+                </h3>
+
+                <ul class="list-disc list-inside mt-4 text-left">
+
+                    <li>Maintain healthy diet</li>
+                    <li>Exercise daily</li>
+                    <li>Sleep 7-8 hours</li>
+                    <li>Drink plenty of water</li>
+                    <li>Annual health check-up</li>
+
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="mt-10">
+
+            <a href="/predict" class="gradient px-8 py-4 rounded-xl text-white">
+
+                Predict Again
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

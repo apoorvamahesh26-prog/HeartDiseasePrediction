@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.ipynb_checkpoints/
+
+# Large files
+*.pkl
+*.joblib
+*.h5
+*.keras
+
+# Dataset files if large/private
+*.csv

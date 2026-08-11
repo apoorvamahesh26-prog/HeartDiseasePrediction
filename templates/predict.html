@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Prediction
+
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto py-16">
+
+    <div class="glass rounded-3xl shadow-xl p-10">
+
+        <h1 class="text-4xl font-bold mb-8 text-center">
+
+            Heart Disease Prediction
+
+        </h1>
+
+        <form action="/result" method="POST">
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                {% set fields = [
+
+                ('age','Age'),
+                ('sex','Sex (1=Male,0=Female)'),
+                ('cp','Chest Pain Type'),
+                ('trestbps','Resting Blood Pressure'),
+                ('chol','Cholesterol'),
+                ('fbs','Fasting Blood Sugar'),
+                ('restecg','Rest ECG'),
+                ('thalach','Maximum Heart Rate'),
+                ('exang','Exercise Angina'),
+                ('oldpeak','Old Peak'),
+                ('slope','Slope'),
+                ('ca','Major Vessels'),
+                ('thal','Thal')
+
+                ] %}
+
+                {% for name,label in fields %}
+
+                <div>
+
+                    <label class="font-semibold">
+
+                        {{label}}
+
+                    </label>
+
+                    <input type="number" step="any" name="{{name}}" required
+                        class="w-full mt-2 p-4 border rounded-xl focus:ring-2 focus:ring-blue-500">
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="text-center mt-10">
+
+                <button class="gradient text-white px-10 py-4 rounded-xl shadow-xl btn">
+
+                    Predict Disease
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
